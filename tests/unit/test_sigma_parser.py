@@ -16,7 +16,7 @@ def parser() -> SigmaParser:
 def sample_sigma_rule(tmp_path: Path) -> Path:
     """Crée une règle Sigma YAML complète et valide pour les tests."""
     rule_path = tmp_path / "proc_creation_powershell_encoded.yml"
-    content = """
+    content = textwrap.dedent("""
     title: Execution de PowerShell Encodé
     id: 5f1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d
     status: test
@@ -41,7 +41,7 @@ def sample_sigma_rule(tmp_path: Path) -> Path:
         - attack.execution
         - attack.t1059.001
         - cve.2024.1234
-    """
+    """)
     rule_path.write_text(content.strip(), encoding="utf-8")
     return rule_path
 
