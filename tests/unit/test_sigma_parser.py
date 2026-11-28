@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 
 from src.core.schemas import UserRole
-from src.ingestion.sigma_parser import SigmaParser
+from src.ingestion.parsers.sigma_parser import SigmaParser
 
 
 @pytest.fixture
